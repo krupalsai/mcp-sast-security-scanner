@@ -1,0 +1,90 @@
+{
+  "source": "fixtures",
+  "files_scanned": 3,
+  "total_findings": 9,
+  "by_type": {
+    "hardcoded_secret": 3,
+    "sql_injection": 2,
+    "ssrf": 2,
+    "xss": 2
+  },
+  "by_severity": {
+    "Critical": 3,
+    "High": 4,
+    "Medium": 2
+  },
+  "findings": [
+    {
+      "type": "hardcoded_secret",
+      "file": "vuln_app.py",
+      "line": 4,
+      "severity": "Critical",
+      "evidence": "hard-coded api_key assignment (value redacted)",
+      "fix": "Move the secret to an environment variable or a secret manager, and rotate the exposed value."
+    },
+    {
+      "type": "hardcoded_secret",
+      "file": "vuln_app.py",
+      "line": 5,
+      "severity": "Critical",
+      "evidence": "hard-coded PASSWORD assignment (value redacted)",
+      "fix": "Move the secret to an environment variable or a secret manager, and rotate the exposed value."
+    },
+    {
+      "type": "sql_injection",
+      "file": "vuln_app.py",
+      "line": 9,
+      "severity": "High",
+      "evidence": "cursor.execute(f\"SELECT * FROM users WHERE id = {user_id}\")",
+      "fix": "Use parameterized queries (placeholders like ? or %s) instead of building SQL with string formatting."
+    },
+    {
+      "type": "ssrf",
+      "file": "vuln_app.py",
+      "line": 14,
+      "severity": "Medium",
+      "evidence": "return requests.get(user_supplied_url)",
+      "fix": "Validate the URL against an allowlist of hosts before fetching it; never fetch a raw user-supplied URL."
+    },
+    {
+      "type": "xss",
+      "file": "vuln_app.py",
+      "line": 19,
+      "severity": "High",
+      "evidence": "return mark_safe(name)",
+      "fix": "Escape user data before putting it into HTML, or use textContent / framework auto-escaping instead of innerHTML."
+    },
+    {
+      "type": "hardcoded_secret",
+      "file": "vuln_page.js",
+      "line": 2,
+      "severity": "Critical",
+      "evidence": "hard-coded apiKey assignment (value redacted)",
+      "fix": "Move the secret to an environment variable or a secret manager, and rotate the exposed value."
+    },
+    {
+      "type": "xss",
+      "file": "vuln_page.js",
+      "line": 5,
+      "severity": "High",
+      "evidence": "document.getElementById(\"box\").innerHTML = comment;",
+      "fix": "Escape user data before putting it into HTML, or use textContent / framework auto-escaping instead of innerHTML."
+    },
+    {
+      "type": "sql_injection",
+      "file": "vuln_page.js",
+      "line": 9,
+      "severity": "High",
+      "evidence": "return db.query(`SELECT * FROM users WHERE id = ${id}`);",
+      "fix": "Use parameterized queries (placeholders like ? or %s) instead of building SQL with string formatting."
+    },
+    {
+      "type": "ssrf",
+      "file": "vuln_page.js",
+      "line": 13,
+      "severity": "Medium",
+      "evidence": "return fetch(targetUrl);",
+      "fix": "Validate the URL against an allowlist of hosts before fetching it; never fetch a raw user-supplied URL."
+    }
+  ]
+}
